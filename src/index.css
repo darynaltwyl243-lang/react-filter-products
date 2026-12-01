@@ -1,1 +1,62 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+
+ 
+:root {
+  font-family: "DM Sans", sans-serif;
+
+  --bg-color: #f8f7f2;
+  --text-color: #23332d;
+  --card-color: #ffffff;
+  --border-color: #e5e2d9;
+  --checkout-color: #23332d; 
+  --checkoutText-color: #ffffff;
+
+  --color-main: #23332d;
+  --color-cream: #f8f7f2;
+  --color-forest: #26443a;
+  --color-copper: #c58361;
+}
+
+ 
+.dark {
+  --bg-color: #1c2521;
+  --text-color: #f8f7f2;
+  --card-color: #29352f;
+  --border-color: #3b4941;
+  --checkout-color:  #f8f7f2;
+  --checkoutText-color: #29352f;;
+
+  --color-main: #f8f7f2;
+  --color-cream: #1c2521;
+  --color-forest: #dce8e1;
+  --color-copper: #d69a78;
+}
+
+ 
+@theme {
+  --color-cream: #f8f7f2;
+  --color-forest: #26443a;
+  --color-copper: #c58361;
+  --color-main: #23332d;
+  --color-card: var(--card-color);
+  --color-checkout: var(--checkout-color);
+  --color-checkoutText: var(--checkoutText-color)
+
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--bg-color);
+  color: var(--text-color);
+
+  transition: background 0.3s ease, color 0.3s ease;
+}

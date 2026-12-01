@@ -1,0 +1,72 @@
+const en = {
+  header: {
+    home: "Home",
+    products: "Products",
+    about: "About",
+    cart: "Shopping Cart",
+    dalete: "Delete",
+    checkout: "Checkout",
+    emptyCart: "Your cart is empty",
+    language: "AR",
+  },
+  hero: {
+    subtitle: "the everyday edit",
+    title: "good things, thoughtfully found.",
+    description:
+      "A curated collection of everyday essentials, fashion and little finds.",
+    button: "Shop Now",
+  },
+
+  products: {
+    filters: "Filters",
+    search: "Search name...",
+    addToCart: "Add to Cart",
+    category: "Category",
+    allCategories: "All categories",
+    men: "Men's Clothing",
+    women: "Women's Clothing",
+    jewelry: "Jewelry",
+    electronics: "Electronics",
+    priceRange: "Price Range",
+    min: "Min",
+    max: "Max",
+    rating: "Rating",
+    starsAbove: "Stars & Above",
+    showing: "Showing",
+    products: "products",
+    sortBy: "Sort by:",
+    default: "Default",
+    priceLow: "Price: Low to High",
+    priceHigh: "Price: High to Low",
+    topRated: "Top Rated",
+    grid: "Grid",
+    list: "List",
+    loading: "Loading Products...",
+    error: "Error:",
+    cartFull: "Cart is full!",
+  },
+
+  footer: {
+    description:
+      "Discover pieces that reflect your style. Simple designs, timeless elegance, and everyday essentials.",
+    explore: "Explore",
+    home: "Home",
+    shop: "Shop All",
+    about: "About Us",
+    support: "Customer Support",
+    contact: "Contact Us",
+    faq: "FAQs",
+    shipping: "Shipping & Returns",
+    rights: "All rights reserved.",
+    tagline: "Made with care for your everyday style.",
+  },
+  toast: {
+    added: "Product added successfully!",
+    exists: "Product already exists in cart!",
+    deleted: "Product deleted successfully!",
+    checkout: "Your order has been placed successfully!",
+    full: "Your cart is full! Remove a product first.",
+  },
+};
+
+export default en;

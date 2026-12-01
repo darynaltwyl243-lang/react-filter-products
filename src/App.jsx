@@ -1,90 +1,129 @@
 import { useState, useEffect } from "react";
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+import Hero from "./components/Hero.jsx";
+import Products from "./components/Products.jsx";
+import { toast, ToastContainer } from "react-toastify";
+import en from "./locales/en.js";
+import ar from "./locales/ar.js";
 
 const App = () => {
-  const [products, setProducts] = useState([]);
-  const [min, setMin] = useState("");
-  const [max, setMax] = useState("");
 
-  useEffect(() => {
-    fetch("https://fakestoreapi.com/products")
-      .then((res) => res.json())
-      .then((data) => {
-        setProducts(data);
-      });
-  }, [min, max]);
-
-  const filteredProducts = products.filter((product) => {
-    return (
-      (min === "" || product.price >= Number(min)) &&
-      (max === "" || product.price <= Number(max))
-    );
+  /**
+   *  CART DETAILS
+   */
+  const [cart, setCart] = useState(() => {
+    return JSON.parse(localStorage.getItem("cart")) || [];
   });
 
+  const total = cart.reduce((sum,item) => sum + item.price,0);
+  const isCartFull = total >= 1000;
+
+  const handleAddToCart = (product) => {
+    if(isCartFull){
+      toast.warning(t.toast.full);
+      return;
+    }
+
+    if (cart.some((item) => item.id === product.id)) {
+      toast.warning(t.toast.full);
+    }
+
+    setCart((cart) => [...cart, product]);
+    toast.success(t.toast.added);
+  };
+
+  const handleDeleteProduct = (id) => {
+    setCart((cart) => cart.filter((item) => item.id !== id));
+    toast.success(t.toast.exists);
+  };
+
+  const handleCheckout = () => {
+    toast.success(t.toast.checkout);
+    setCart([]);
+  };
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
+  if (isCartFull) {
+    toast.warning(t.toast.full);
+  }
+}, [isCartFull]);
+
+
+
+  /**
+   * DARK MODE , LIGHT MODE
+   */
+
+  const [isDark, setIsDark] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme === "true";
+  });
+
+  const handleToggleTheme = () => {
+    setIsDark((prev) => !prev);
+  };
+
+  useEffect(() => {
+    localStorage.setItem("theme", JSON.stringify(isDark));
+  }, [isDark]);
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [isDark]);
+
+
+  /**
+   * LANGUAGE
+   */
+
+  const [language , setLanguage] = useState(() => {
+    return JSON.parse(localStorage.getItem("lang")) || "en";
+  })
+
+  const handleToggleLang = () => {
+    setLanguage((prev) => prev == "en" ? "ar" : "en")
+  };
+
+  useEffect(() => {
+    localStorage.setItem("lang" , JSON.stringify(language));
+    document.documentElement.lang = language;
+    document.documentElement.dir = language == "ar" ? "rtl" : "ltr" ;
+
+  }, [language])
+
+  const translation = {en , ar} ;
+  const t = translation[language];
+
+
   return (
-    <div className="max-w-7xl mx-auto p-8 py-12 text-center">
-      <h1 className="font-bold text-xl py-8">My Products</h1>
+    <div>
+      <ToastContainer />
 
-      <div className="flex justify-between gap-4 items-center py-8 max-w-lg mx-auto">
-        <div>
-          <label htmlFor="min" className="flex">
-            Min Price:
-          </label>
-          <input
-            name="min"
-            value={min}
-            type="number"
-            className="block mt-3 w-35 px-2 py-1 border border-gray-400"
-            onChange={(e) => setMin(e.target.value)}
-          />
-        </div>
-        <div>
-          <label htmlFor="max" className="flex">
-            Max Price:
-          </label>
-          <input
-            name="max"
-            value={max}
-            type="number"
-            className="block mt-3 w-35 px-2 py-1 border border-gray-400"
-            onChange={(e) => setMax(e.target.value)}
-          />
-        </div>
-      </div>
-      <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {filteredProducts.map((product) => (
-          <div
-            key={product.id}
-            className="bg-white border border-gray-200 rounded-2xl hover:shadow-xl transition-all duration-200"
-          >
-            <div className="h-50 md:h-60 rounded p-4 flex items-center justify-center">
-              <img
-                src={product.image}
-                alt={product.title}
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="mt-5 md:px-6 px-8">
-              <h3 className="font-semibold text-gray-800 min-h-12">
-                {product.title}
-              </h3>
+      <Header
+        cart={cart}
+        handleDeleteProduct={handleDeleteProduct}
+        handleCheckout={handleCheckout}
+        isDark={isDark}
+        handleToggleTheme={handleToggleTheme}
+        language ={language}
+        handleToggleLang={handleToggleLang}
+        t={t}
+      />
 
-              <div className="flex items-center justify-between mt-5">
-                <p className="text-xl font-bold text-gray-900">
-                  ${product.price}
-                </p>
+      <Hero t={t} />
 
-                <span className="text-sm text-yellow-600">
-                  {product.rating.rate}
-                </span>
-              </div>
+      <Products handleAddToCart={handleAddToCart}   t={t} isCartFull={isCartFull}/>
 
-              <button className="w-full mt-5 bg-gray-900 text-white py-3 rounded-xl hover:bg-gray-700 transition">
-                View Product
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
+      <Footer t={t}/>
     </div>
   );
 };
