@@ -26,7 +26,8 @@ const App = () => {
     }
 
     if (cart.some((item) => item.id === product.id)) {
-      toast.warning(t.toast.full);
+      toast.warning(t.toast.exists);
+      return;
     }
 
     setCart((cart) => [...cart, product]);
@@ -35,7 +36,7 @@ const App = () => {
 
   const handleDeleteProduct = (id) => {
     setCart((cart) => cart.filter((item) => item.id !== id));
-    toast.success(t.toast.exists);
+    toast.success(t.toast.deleted);
   };
 
   const handleCheckout = () => {

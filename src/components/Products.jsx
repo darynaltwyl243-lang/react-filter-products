@@ -12,6 +12,7 @@ const Products = ({ handleAddToCart, t, isCartFull }) => {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [view, setView] = useState("grid");
+  const [sort,setSort] = useState("default");
 
   useEffect(() => {
     const getProducts = async () => {
@@ -61,6 +62,20 @@ const Products = ({ handleAddToCart, t, isCartFull }) => {
       </p>
     );
   }
+
+
+  const sortedProducts  = [...filteredProducts].sort((a, b) => {
+    if(sort==="price-low"){
+      return a.price - b.price;
+    }
+    if(sort==="price-high"){
+      return b.price - a.price;
+    }
+    if(sort==="top-rated"){
+      return b.rating.rate - a.rating.rate;
+    }
+    return 0;ffc 
+  });
 
   return (
     <section id="products" className="py-10 px-8">
@@ -240,8 +255,8 @@ const Products = ({ handleAddToCart, t, isCartFull }) => {
                 {t.products.sortBy}
               </label>
               <select
-                name=""
-                id=""
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
                 className="text-sm outline-none px-2 py-2 border border-forest/30 text-forest/90 rounded-lg focus:border-forest w-[90px] min-w-0"
               >
                 <option value="default">{t.products.default}</option>
@@ -274,7 +289,7 @@ const Products = ({ handleAddToCart, t, isCartFull }) => {
                 : "flex flex-col gap-4"
             }
           >
-            {filteredProducts.map((product) => (
+            {sortedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}

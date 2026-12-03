@@ -1,5 +1,5 @@
 import { ShoppingCart, Sun, Moon } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef , useEffect } from "react";
 
 function Header({
   cart,
@@ -17,6 +17,18 @@ function Header({
   const total = cart.reduce((sum, item) => {
     return sum + item.price;
   }, 0);
+
+  const cartRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if(cartRef.current && !cartRef.current.contains(e.target)) {
+        setIsCartOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown" , handleClickOutside);
+  })
 
   return (
     <header className="flex items-center justify-between px-8 py-5 border-b border-main/20 sticky top-0 z-50 bg-cream">
@@ -52,7 +64,9 @@ function Header({
           {isDark ? <Sun size={20} />: <Moon size={20} />} 
            
         </button>
-        <div className="relative">
+
+
+        <div className="relative" ref={cartRef}>
           <button
             className="relative cursor-pointer"
             onClick={() => setIsCartOpen(!isCartOpen)}
@@ -97,7 +111,7 @@ function Header({
                       className="text-[13px] text-red-500 font-semibold cursor-pointer hover:text-red-400 transition duration-200"
                       onClick={() => handleDeleteProduct(item.id)}
                     >
-                      {t.header.delete}
+                      Delete
                     </button>
                   </div>
                 ))

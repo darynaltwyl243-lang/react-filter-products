@@ -26,7 +26,9 @@ const ProductCard = ({ product, handleAddToCart, t, isCartFull, view }) => {
         <p className="md:text-sm text-copper mb-3 text-lg capitalize">
           {product.category}
         </p>
-        <h3 className={`text-sm font-semibold text-forest line-clamp-2 ${view === "list" ? "h-auto" : "h-20"}`}>
+        <h3
+          className={`text-sm font-semibold text-forest line-clamp-2 ${view === "list" ? "h-auto" : "h-20"}`}
+        >
           {product.title}
         </h3>
 
@@ -42,11 +44,11 @@ const ProductCard = ({ product, handleAddToCart, t, isCartFull, view }) => {
         <button
           disabled={isCartFull}
           className={`bg-forest/90 text-cream rounded-full px-6 py-2 text-sm font-bold mt-6 flex mx-auto items-center justify-center gap-2
-  ${
-    isCartFull
-      ? "opacity-40 cursor-not-allowed"
-      : "cursor-pointer hover:bg-forest transition-colors duration-300"
-  }`}
+          ${
+            isCartFull
+              ? "opacity-40 cursor-not-allowed"
+              : "cursor-pointer hover:bg-forest transition-colors duration-300"
+          }`}
           onClick={() => handleAddToCart(product)}
         >
           <ShoppingCart size={18} />
